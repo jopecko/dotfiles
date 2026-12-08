@@ -8,6 +8,7 @@ tap "filosottile/musl-cross", "https://github.com/FiloSottile/homebrew-musl-cros
 tap "getsentry/tools"
 tap "homebrew/core"
 tap "peonping/tap", "https://github.com/PeonPing/homebrew-tap"
+tap "raine/workmux"
 # Get stuff done with container-native workflows for Kubernetes
 brew "argo"
 # GitOps Continuous Delivery for Kubernetes
@@ -160,6 +161,8 @@ brew "filosottile/musl-cross/musl-cross", trusted: true
 brew "getsentry/tools/sentry-cli", trusted: true
 # Sound effects and desktop notifications for AI coding agents
 brew "peonping/tap/peon-ping", trusted: true
+# Opinionated workflow tool that orchestrates git worktrees and tmux
+brew "raine/workmux/workmux", trusted: true
 vscode "scala-lang.scala"
 vscode "scalameta.metals"
 krew "krew"
