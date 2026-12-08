@@ -411,6 +411,10 @@ bind m run "cut -c3- '#{TMUX_CONF}' | sh -s _toggle_mouse" \; display 'mouse #{?
 # move status line to top
 #set -g status-position top
 
+# workmux: agent dashboard popup and agent sidebar
+bind C-s display-popup -h 30 -w 100 -E "workmux dashboard"
+bind C-t run-shell "workmux sidebar"
+
 
 # -- tpm -----------------------------------------------------------------------
 
