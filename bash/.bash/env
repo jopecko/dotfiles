@@ -65,6 +65,9 @@ fi
 [ -f "$HOME/google-cloud-sdk/path.bash.inc" ] && . "$HOME/google-cloud-sdk/path.bash.inc"
 export PATH
 
+# Keeps colima in ~/.colima and stops its warning about XDG_CONFIG_HOME
+[ -d "$HOME/.colima" ] && export COLIMA_HOME="$HOME/.colima"
+
 if [ -S "$HOME/.colima/default/docker.sock" ]; then
     export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
     # https://github.com/testcontainers/testcontainers-java/issues/6450#issuecomment-1814342263
