@@ -1,0 +1,6 @@
+worktree-path = "{{ repo_path }}/../{{ branch | sanitize }}"
+
+# Seed Claude Code settings (autoMemoryDirectory etc.) into every new worktree before -x claude starts
+[pre-start]
+# Bare repos have no primary worktree, so fall back to the worktree named after the default branch
+claude-settings = "src='{% if primary_worktree_path %}{{ primary_worktree_path }}{% else %}{{ repo_path }}/../{{ default_branch }}{% endif %}'; if [ -f \"$src/.claude/settings.local.json\" ]; then mkdir -p .claude && cp \"$src/.claude/settings.local.json\" .claude/; fi"

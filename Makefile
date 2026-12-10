@@ -36,8 +36,13 @@ all: stow
 submodules:
 	@git submodule update --init
 
+# Without a real ~/.ssh, stow links the whole directory into the repo,
+# and ssh-keygen then writes private keys into the repo.
+ssh-dir:
+	@mkdir -p -m 700 "$(TARGET)/.ssh"
+
 # Rule to backup existing configurations
-backup:
+backup: ssh-dir
 	@echo "Checking for existing files to backup..."
 	@$(foreach package,$(PACKAGES), \
 		$(call backup_if_exists,$(package));)
@@ -86,4 +91,4 @@ help:
 	@echo "  help    - Show this help message"
 	@echo ""
 
-.PHONY: all submodules backup stow unstow restow brew hooks test help
+.PHONY: all submodules ssh-dir backup stow unstow restow brew hooks test help

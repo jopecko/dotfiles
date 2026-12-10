@@ -3,3 +3,7 @@ pgcli/.config/pgcli/log
 *~
 *.swp
 .DS_Store
+
+# Only the config file belongs in the repo, never keys or known_hosts.
+ssh/.ssh/*
+!ssh/.ssh/config
