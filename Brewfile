@@ -155,6 +155,8 @@ brew "yarn"
 brew "yq"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
 # Linux cross compilers based on musl libc
 brew "filosottile/musl-cross/musl-cross", trusted: true
 # Sentry command-line client for some generic tasks
