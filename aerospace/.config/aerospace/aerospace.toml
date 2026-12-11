@@ -265,6 +265,7 @@ run = 'layout floating'
 
     alt-f = 'exec-and-forget ~/.config/aerospace/focus-app.sh Firefox'
     alt-s = 'exec-and-forget ~/.config/aerospace/focus-app.sh Slack'
+    alt-t = 'exec-and-forget ~/.config/aerospace/focus-app.sh kitty'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
