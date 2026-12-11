@@ -1,5 +1,6 @@
 pgcli/.config/pgcli/history
 pgcli/.config/pgcli/log
+tmux/.config/tmux/plugins/
 *~
 *.swp
 .DS_Store
