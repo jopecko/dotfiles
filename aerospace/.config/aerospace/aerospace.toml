@@ -263,6 +263,7 @@ run = 'layout floating'
     ]
     alt-cmd-ctrl-f = 'fullscreen'
 
+    alt-f = 'exec-and-forget ~/.config/aerospace/focus-app.sh Firefox'
     alt-s = 'exec-and-forget ~/.config/aerospace/focus-app.sh Slack'
 
 # 'service' binding mode declaration.
