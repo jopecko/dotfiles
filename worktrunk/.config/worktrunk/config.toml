@@ -1,5 +1,8 @@
 worktree-path = "{{ repo_path }}/../{{ branch | sanitize }}"
 
+# bash/.bash/tools loads the shell integration. wt looks only in ~/.bashrc, so its prompt adds a second copy there.
+skip-shell-integration-prompt = true
+
 # Seed Claude Code settings (autoMemoryDirectory etc.) into every new worktree before -x claude starts
 [pre-start]
 # Bare repos have no primary worktree, so fall back to the worktree named after the default branch
