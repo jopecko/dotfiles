@@ -1,0 +1,36 @@
+#!/bin/bash
+# Git worktree tasks: wt (worktrunk) makes the worktree, workmux opens its tmux window.
+command -v wt >/dev/null && command -v workmux >/dev/null || return 0
+
+# wsc <branch> [prompt...]: new worktree off fresh origin/main, Claude in its own workmux tmux window
+# wsc jopecko/cb-123-retry 'Implement CB-123: ...'
+wsc() {
+    local branch=$1; shift
+    git fetch -q origin && wt switch --create "$branch" --base origin/main || return
+    if [ $# -gt 0 ]; then workmux open "$branch" -p "$*"; else workmux open "$branch"; fi
+}
+
+# wsu <branch> <unit>[,<unit>...] [prompt...]: like wsc, for a monorepo. The worktree checks out only
+# those units, the units they depend on, and .github (the sparse-unit hook in worktrunk's config).
+# wsu jopecko/cb-123-retry services/echo-service 'Implement CB-123: ...'
+wsu() {
+    local branch=$1 units=$2; shift 2
+    git fetch -q origin || return
+    local u
+    for u in ${units//,/ }; do
+        git cat-file -e "origin/main:$u/unit.json" 2>/dev/null || { echo "wsu: $u has no unit.json on origin/main" >&2; return 1; }
+    done
+    WSU_UNIT=$units wt switch --create "$branch" --base origin/main || return
+    if [ $# -gt 0 ]; then workmux open "$branch" -p "$*"; else workmux open "$branch"; fi
+}
+
+# wpr <pr-number> [prompt...]: worktree for a PR, Claude reviewing it read-only (or running the prompt) in its own workmux window
+# The worktree folder, not the PR's head branch, names it: a fork PR's local branch can differ.
+wpr() {
+    local pr=$1; shift
+    local path
+    path=$(command wt switch "pr:$pr" --format json | jq -r '.path // empty')
+    [ -n "$path" ] || return 1
+    local review_prompt="Review PR $pr. A teammate wrote it, so this session is read-only: do not edit files, commit, push, or offer to apply fixes. Run /code-review $pr. If the PR adds or changes Scala code that uses cats-effect or fs2, also run /review-scala-fp $pr, and do not write its todo files. Load the pr-review-pass skill. Verify each finding, then draft inline comments for me to approve. Do not post them."
+    workmux open "$(basename "$path")" -p "${*:-$review_prompt}"
+}

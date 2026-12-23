@@ -77,6 +77,7 @@ git commit -am "tmux: update oh-my-tmux"
 | `completion` | Homebrew or system bash-completion |
 | `aliases`, `functions` | Aliases and functions |
 | `tools` | Setup for optional tools, such as fzf, nvm and sdkman |
+| `worktrees` | `wsc`, `wsu` and `wpr`: open a branch or PR in its own worktree and tmux window. Needs `wt` and `workmux`. |
 | `ssh-agent` | Starts an agent only when no agent is reachable |
 
 `make test` runs shellcheck on all shell files.
