@@ -7,3 +7,14 @@ skip-shell-integration-prompt = true
 [pre-start]
 # Bare repos have no primary worktree, so fall back to the worktree named after the default branch
 claude-settings = "src='{% if primary_worktree_path %}{{ primary_worktree_path }}{% else %}{{ repo_path }}/../{{ default_branch }}{% endif %}'; if [ -f \"$src/.claude/settings.local.json\" ]; then mkdir -p .claude && cp \"$src/.claude/settings.local.json\" .claude/; fi"
+
+# wsu sets WSU_UNIT (a monorepo unit path, or several joined with commas).
+# The new worktree then checks out only those units, the units they depend on, and .github.
+sparse-unit = '''
+[ -n "$WSU_UNIT" ] || exit 0
+units=$(echo "$WSU_UNIT" | tr , ' ')
+deps=
+for u in $units; do deps="$deps $(python3 .github/scripts/unit_dependencies.py "$u")" || exit 1; done
+git sparse-checkout set --cone .github $units $deps || exit 1
+echo "sparse checkout:" .github $units $deps
+'''
