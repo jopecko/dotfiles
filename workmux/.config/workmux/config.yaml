@@ -1,2 +1,4 @@
 agent: claude
 nerdfont: true
+dashboard:
+  merge: "!echo 'Merge on GitHub, then use wt remove'"
